@@ -323,6 +323,39 @@ export const config: LangConfig = {
     `Inserisci una descrizione e genera brani ${name} professionali in pochi secondi. Non servono strumenti né conoscenze musicali.`,
   badges: ["Alta Qualità", "Uso Commerciale", "Inizia Gratis"],
 
+  /* 人群页名称的句中形态。names 里是标题形态（Title Case），正文句子里要的是
+     意语常规写法：普通名词小写，品牌名保留大写。机械降首字母只救得了「Per」里
+     的 P，救不了后面的实词（「per Sviluppatori di App」）；模板里 stepsSub /
+     faqSub 走的整串 toLowerCase 更会把 DJ 毁成 dj。26 条逐个写出来。 */
+  sentenceNames: {
+    "for-advertisers": "per inserzionisti",
+    "for-app-developers": "per sviluppatori di app",
+    "for-composers": "per compositori",
+    "for-content-creators": "per creator",
+    "for-dancers": "per ballerini",
+    "for-djs": "per DJ",
+    "for-filmmakers": "per filmmaker",
+    "for-game-developers": "per sviluppatori di giochi",
+    "for-indie-game-developers": "per sviluppatori indie",
+    "for-marketers": "per marketer",
+    "for-meditation-creators": "per meditazione",
+    "for-musicians": "per musicisti",
+    "for-podcasters": "per podcaster",
+    "for-producers": "per produttori",
+    "for-singers": "per cantanti",
+    "for-small-businesses": "per piccole imprese",
+    "for-social-media-managers": "per social media manager",
+    "for-songwriters": "per cantautori",
+    "for-streamers": "per streamer",
+    "for-students": "per studenti",
+    "for-teachers": "per insegnanti",
+    "for-tiktok-creators": "per TikTok",
+    "for-video-creators": "per videomaker",
+    "for-video-editors": "per video editor",
+    "for-wedding-creators": "per video di matrimonio",
+    "for-youtubers": "per YouTuber",
+  },
+
   /* ── 人群页（creator-type）专用句式 ──
      常规模板假设 name 是曲风名词，人群名填进去是病句（见 helpers.ts 的 audience 注释）。
      只覆盖 SERP 与首屏看到的四个字段。 */
@@ -333,6 +366,48 @@ export const config: LangConfig = {
     heroTitle: (name) => `Crea Musica ${lowerFirst(name)} con l'IA`,
     heroSub: (name) =>
       `Inserisci una descrizione e genera brani professionali ${lowerFirst(name)} in pochi secondi. Non servono strumenti né conoscenze musicali.`,
+
+    /* 正文层。意语的常规模板代入句中形态后多数通顺（「la musica per DJ」），
+       要改的是三类：把人群当曲风（「Sottogeneri per DJ」「in stile per DJ」——
+       人群没有子流派）、对比段说的是「各家 IA 工具」而底下那张表比的是
+       「拿到音乐的几种途径」、第 1 条用例代入「per TikTok」后同义反复。
+       faqs 与 useCaseDescs 都是按整组 / 按下标取，所以要连带写全。 */
+    subgenreTitle: (name) => `Esplora gli Stili della Musica ${lowerFirst(name)}`,
+    subgenreSub: (name) =>
+      `La musica ${lowerFirst(name)} comprende diversi stili. Scegline uno e lascia che l'IA generi il brano perfetto.`,
+    comparisonSub: (name) =>
+      `Scopri come Tunee si confronta con le alternative più comuni quando ti serve musica ${lowerFirst(name)}.`,
+    useCaseDescs: [
+      (name) =>
+        `Genera colonne sonore ${lowerFirst(name)} per i tuoi video verticali. Crea musica originale per Reels e Shorts con l'IA.`,
+    ],
+    faqs: [
+      {
+        q: (name) => `Cos'è un generatore di musica ${lowerFirst(name)} con IA?`,
+        a: (name) =>
+          `È uno strumento che crea musica ${lowerFirst(name)} a partire da semplici descrizioni testuali. L'IA ha appreso i ritmi, le melodie e i timbri caratteristici, permettendo a chiunque di produrre tracce di qualità professionale.`,
+      },
+      {
+        q: (name) => `Come si crea un brano ${lowerFirst(name)} con l'IA?`,
+        a: (name) =>
+          `È semplicissimo: scrivi una descrizione come "crea un brano ${lowerFirst(name)}" nella casella di testo, oppure usa uno dei prompt di esempio. In pochi secondi il brano è pronto. Puoi anche specificare tempo, mood e strumenti.`,
+      },
+      {
+        q: (name) => `Posso usare i brani ${lowerFirst(name)} generati per scopi commerciali?`,
+        a: (name) =>
+          `Sì, i brani ${lowerFirst(name)} creati con Tunee sono utilizzabili a fini commerciali. Puoi inserirli in video YouTube, podcast, pubblicità, contenuti social e qualsiasi altro progetto.`,
+      },
+      {
+        q: (name) => `Serve esperienza musicale per creare brani ${lowerFirst(name)}?`,
+        a: (name) =>
+          `No, non è necessaria alcuna competenza musicale. L'IA si occupa di tutto: basta scrivere cosa desideri e otterrai un brano ${lowerFirst(name)} completo e professionale.`,
+      },
+      {
+        q: (name) => `Il generatore di musica ${lowerFirst(name)} è gratuito?`,
+        a: (name) =>
+          `Sì, Tunee offre un piano gratuito per iniziare. Prova subito a generare brani ${lowerFirst(name)} senza spendere nulla. Per funzionalità avanzate e download illimitati sono disponibili piani a pagamento.`,
+      },
+    ],
   },
 
   dnaTitle: (name) => `L'Anatomia del Suono ${name}`,

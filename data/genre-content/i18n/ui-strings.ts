@@ -126,6 +126,11 @@ const ui: Record<string, SlugPageUI> = {
     faqTitle: "Perguntas Frequentes",
     faqSub: "Tudo que você precisa saber sobre criar música {name} com Tunee.",
     footerTagline: "Crie música com IA — qualquer gênero, estilo ou humor.",
+    audience: {
+      breadcrumbCurrent: "Gerador de Música {nameLower}",
+      btnCreate: "Criar Música {nameLower}",
+      stepsCta: "Começar a Criar Música {nameLower}",
+    },
   },
   fr: {
     breadcrumbHome: "Accueil",
@@ -173,6 +178,17 @@ const ui: Record<string, SlugPageUI> = {
     faqTitle: "Häufig Gestellte Fragen",
     faqSub: "Alles, was du über das Erstellen von {name}-Musik mit Tunee wissen musst.",
     footerTagline: "Erstelle Musik mit KI — jedes Genre, jeder Stil, jede Stimmung.",
+    /* 德语的连字符复合词要求前面是名词，而人群名是介词短语：
+       「deine für DJs-Musik」「Für DJs-Musikgenerator」都是错的，
+       一律改成「中心词 + für X」。面包屑那一串还会原样进 JSON-LD 的
+       BreadcrumbList 与 SoftwareApplication.name，不只是看着别扭。 */
+    audience: {
+      breadcrumbCurrent: "Musikgenerator {nameLower}",
+      btnCreate: "Musik {nameLower} erstellen",
+      stepsCta: "Jetzt Musik {nameLower} erstellen",
+      stepsSub: "Von der Idee zum fertigen Track — beschreibe, verfeinere und exportiere deine Musik {nameLower}.",
+      faqSub: "Alles, was du über das Erstellen von Musik {nameLower} mit Tunee wissen musst.",
+    },
   },
   it: {
     breadcrumbHome: "Home",
@@ -194,6 +210,11 @@ const ui: Record<string, SlugPageUI> = {
     faqTitle: "Domande Frequenti",
     faqSub: "Tutto quello che devi sapere sulla creazione di musica {name} con Tunee.",
     footerTagline: "Crea musica con l'IA — qualsiasi genere, stile o mood.",
+    audience: {
+      breadcrumbCurrent: "Generatore di Musica {nameLower}",
+      btnCreate: "Crea Musica {nameLower}",
+      stepsCta: "Inizia a Creare Musica {nameLower}",
+    },
   },
   ko: {
     breadcrumbHome: "홈",
@@ -236,6 +257,11 @@ const ui: Record<string, SlugPageUI> = {
     faqTitle: "Часто Задаваемые Вопросы",
     faqSub: "Всё, что нужно знать о создании музыки {name} с Tunee.",
     footerTagline: "Создавайте музыку с ИИ — любой жанр, стиль или настроение.",
+    audience: {
+      breadcrumbCurrent: "Генератор Музыки {nameLower}",
+      btnCreate: "Создать Музыку {nameLower}",
+      stepsCta: "Начать Создание Музыки {nameLower}",
+    },
   },
   "zh-CN": {
     breadcrumbHome: "首页",
