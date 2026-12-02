@@ -326,6 +326,38 @@ export const config: LangConfig = {
     `Beschreibe den Sound, den du dir vorstellst, und lass den Music Agent daraus einen professionellen ${n}-Track machen. Kein Fachwissen nötig — einfach loslegen.`,
   badges: ["300+ Prompts", "25.000+ erstellte Tracks", "Kommerziell nutzbar"],
 
+  /* 人群页名称的句中形态。names 里是标题形态，句中要小写的 für，但德语名词
+     保持大写——模板里 stepsSub / faqSub 走的是整串 toLowerCase，会毁成
+     «für djs-Musik»、«für app-entwickler»。26 条逐个写出来。 */
+  sentenceNames: {
+    "for-advertisers": "für Werbetreibende",
+    "for-app-developers": "für App-Entwickler",
+    "for-composers": "für Komponisten",
+    "for-content-creators": "für Content Creator",
+    "for-dancers": "für Tänzer",
+    "for-djs": "für DJs",
+    "for-filmmakers": "für Filmemacher",
+    "for-game-developers": "für Spieleentwickler",
+    "for-indie-game-developers": "für Indie-Entwickler",
+    "for-marketers": "für Marketer",
+    "for-meditation-creators": "für Meditation",
+    "for-musicians": "für Musiker",
+    "for-podcasters": "für Podcaster",
+    "for-producers": "für Produzenten",
+    "for-singers": "für Sänger",
+    "for-small-businesses": "für Kleinunternehmen",
+    "for-social-media-managers": "für Social Media Manager",
+    "for-songwriters": "für Songwriter",
+    "for-streamers": "für Streamer",
+    "for-students": "für Studenten",
+    "for-teachers": "für Lehrer",
+    "for-tiktok-creators": "für TikTok",
+    "for-video-creators": "für Videomacher",
+    "for-video-editors": "für Videoeditoren",
+    "for-wedding-creators": "für Hochzeitsvideos",
+    "for-youtubers": "für YouTuber",
+  },
+
   /* ── DNA section ── */
   /* ── 人群页（creator-type）专用句式 ──
      常规模板假设 name 是曲风名词，人群名填进去是病句（见 helpers.ts 的 audience 注释）。
@@ -345,6 +377,67 @@ export const config: LangConfig = {
     promptTitle: (n) => `Fertige Prompts ${lowerFirst(n)}`,
     useCaseTitle: (n) => `Musik ${lowerFirst(n)} im Einsatz`,
     finalCtaTitle: (n) => `Bereit für deine eigene\nMusik ${lowerFirst(n)}?`,
+
+    /* 正文层。常规模板全程用连字符复合词（`${n}-Sound`、`${n}-Track`），
+       而连字符前必须是名词——人群名是介词短语，拼出来是「Für DJs-Sound」。
+       这里一律改成「中心词 + für X」：Sound der Musik für DJs、Track für DJs。 */
+    dnaSub: (n) =>
+      `Die vier Bausteine, die den Sound der Musik ${lowerFirst(n)} ausmachen — Ursprung, Struktur, Instrumente und Harmonik.`,
+    subgenreSub: (n) =>
+      `Sechs eigenständige Spielarten der Musik ${lowerFirst(n)} — jede mit eigenem Tempo, Klangbild und Charakter.`,
+    comparisonSub: (n) =>
+      `So schneidet Musik ${lowerFirst(n)} im Vergleich zu den gängigen Alternativen bei den wichtigsten Merkmalen ab.`,
+    promptSub: (n) =>
+      `Kuratierte Prompts rund um Musik ${lowerFirst(n)} — kopieren und sofort loslegen.`,
+    useCaseSub: (n) =>
+      `Praxisszenarien, in denen Musik ${lowerFirst(n)} glänzt — von Social Media bis zur großen Leinwand.`,
+    finalCtaSub: (n) =>
+      `Von der ersten Idee zum fertigen Track — deine Musik ${lowerFirst(n)} in wenigen Minuten.`,
+    useCaseDescs: [
+      (n) =>
+        `Kurze, einprägsame Tracks ${lowerFirst(n)} — gemacht für vertikale Kurzvideos und maximale Reichweite.`,
+      (n) =>
+        `Professionelle Musik ${lowerFirst(n)} setzt den Ton für Markenkampagnen — von Produktlaunches bis Lifestyle-Werbung.`,
+      (n) =>
+        `Tracks ${lowerFirst(n)} treiben Montagen, Titelsequenzen und stimmungsvolle Szenen in Filmen, Serien und Streaming-Formaten.`,
+      (n) =>
+        `Erstelle instrumentale Grundlagen ${lowerFirst(n)}, um Gesangsdemos, Topline-Melodien und Songwriter-Showcases aufzunehmen.`,
+      (n) =>
+        `Fülle stimmungsbasierte Playlists — Workout, Chill, Fokus, Party — mit originalen Tracks ${lowerFirst(n)} in Radioqualität.`,
+      (n) =>
+        `Instrumentals ${lowerFirst(n)} liefern den perfekten Soundtrack für Mobile Games, Fitness-Apps und interaktive Erlebnisse.`,
+    ],
+    faqs: [
+      {
+        q: (n) => `Darf ich Tracks ${lowerFirst(n)} kommerziell nutzen?`,
+        a: () =>
+          `Ja. Alle mit Tunee erstellten Tracks sind für die kommerzielle Nutzung freigegeben — YouTube, Werbung, Spiele, Podcasts und mehr. Keine Lizenzgebühren, kein Papierkram.`,
+      },
+      {
+        q: (n) => `Welche Stilrichtungen ${lowerFirst(n)} kann die KI erzeugen?`,
+        a: () =>
+          `Alle gängigen Stilrichtungen werden unterstützt. Du kannst auch Stile mischen, um einen einzigartigen Sound zu erzeugen. Beschreibe einfach, was du dir vorstellst.`,
+      },
+      {
+        q: () => `Kann ich Arrangement und Klang steuern?`,
+        a: () =>
+          `Absolut. Gib Gesangsstil, Instrumente, Tempo und Songstruktur an. Von der reduzierten Akustikversion bis zum vollen Orchesterarrangement — du bestimmst die Richtung.`,
+      },
+      {
+        q: (n) => `Brauche ich Musikproduktions-Erfahrung, um Tracks ${lowerFirst(n)} zu erstellen?`,
+        a: () =>
+          `Überhaupt nicht. Beschreibe einfach in eigenen Worten, was du möchtest — zum Beispiel „energetischer Sommerhit“ oder „düsterer Synthwave-Track“. Die KI kümmert sich um BPM, Tonart, Arrangement und Mix.`,
+      },
+      {
+        q: () => `Wie bekomme ich einen Sound ähnlich einem bestimmten Künstler oder einer Ära?`,
+        a: () =>
+          `Nenne den Künstler oder die Epoche in deinem Prompt. Zum Beispiel „80er Synthpop wie Depeche Mode“ oder „moderner Pop wie Dua Lipa“. Verfeinere das Ergebnis im Chat, bis es passt.`,
+      },
+    ],
+    chatUser: (n) =>
+      `Erstelle einen Track ${lowerFirst(n)}, eingängig und energiegeladen, 120 BPM, C-Dur`,
+    chatAi: (n) =>
+      `Hier ist dein Track ${lowerFirst(n)} — mit treibendem Beat, eingängigem Hook und einem Arrangement, das sofort ins Ohr geht.`,
   },
 
   dnaTitle: (n) => `${n}-DNA`,

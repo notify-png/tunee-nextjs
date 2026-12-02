@@ -323,6 +323,39 @@ export const config: LangConfig = {
     `Descreva o que você imagina e gere faixas ${name} profissionais em segundos. Nenhum conhecimento musical necessário.`,
   badges: ["Alta Qualidade", "Uso Comercial", "Comece Grátis"],
 
+  /* 人群页名称的句中形态。names 里是标题形态（Title Case），正文句子里要的是
+     葡语常规写法：普通名词小写，品牌名保留大写。机械降首字母只救得了「Para」里
+     的 P，救不了后面的实词（「para Autores de Canções」）；模板里 stepsSub /
+     faqSub 走的整串 toLowerCase 更会把 DJs 毁成 djs。26 条逐个写出来。 */
+  sentenceNames: {
+    "for-advertisers": "para anunciantes",
+    "for-app-developers": "para desenvolvedores de apps",
+    "for-composers": "para compositores",
+    "for-content-creators": "para criadores",
+    "for-dancers": "para dançarinos",
+    "for-djs": "para DJs",
+    "for-filmmakers": "para cineastas",
+    "for-game-developers": "para desenvolvedores de jogos",
+    "for-indie-game-developers": "para desenvolvedores indie",
+    "for-marketers": "para profissionais de marketing",
+    "for-meditation-creators": "para meditação",
+    "for-musicians": "para músicos",
+    "for-podcasters": "para podcasters",
+    "for-producers": "para produtores",
+    "for-singers": "para cantores",
+    "for-small-businesses": "para pequenos negócios",
+    "for-social-media-managers": "para gestores de redes sociais",
+    "for-songwriters": "para autores de canções",
+    "for-streamers": "para streamers",
+    "for-students": "para estudantes",
+    "for-teachers": "para professores",
+    "for-tiktok-creators": "para TikTok",
+    "for-video-creators": "para videomakers",
+    "for-video-editors": "para editores de vídeo",
+    "for-wedding-creators": "para vídeos de casamento",
+    "for-youtubers": "para YouTubers",
+  },
+
   /* ── 人群页（creator-type）专用句式 ──
      常规模板假设 name 是曲风名词，人群名填进去是病句（见 helpers.ts 的 audience 注释）。
      只覆盖 SERP 与首屏看到的四个字段。 */
@@ -335,6 +368,62 @@ export const config: LangConfig = {
       `Descreva o que você imagina e gere faixas profissionais ${lowerFirst(name)} em segundos. Nenhum conhecimento musical necessário.`,
     /* 常规模板是「Prompts prontos para ${name}」，人群名本身带 para。 */
     promptTitle: (name) => `Prompts prontos ${lowerFirst(name)}`,
+
+    /* 正文层。只覆盖常规模板把 name 当名词用、代入后真的读不通的那几处：
+       「o para DJs」缺中心词、「de para DJs」与「para para DJs」两个介词连用、
+       「no estilo para DJs」人群不是曲风。其余段落代入后本来就通顺，
+       不覆盖——少一份要跟着英文走的译文。 */
+    subgenreTitle: (name) => `Explore estilos de música ${lowerFirst(name)}`,
+    dnaSub: (name) =>
+      `Entenda os elementos que definem a música ${lowerFirst(name)} — ritmo, melodia e timbre — e veja como a IA aplica isso nas suas faixas.`,
+    subgenreSub: (name) =>
+      `A música ${lowerFirst(name)} tem diversos estilos. Escolha um deles e deixe a IA criar a faixa perfeita pra você.`,
+    comparisonSub: (name) =>
+      `Veja como o Tunee se compara às alternativas mais comuns na hora de conseguir música ${lowerFirst(name)}.`,
+    /* 第 1 条代入「para TikTok」会变成「trilhas para TikTok perfeitas para TikTok」，
+       第 4 条是「bases para DJs para gravar demos」两个 para 连用。其余四条代入后通顺，
+       但 useCaseDescs 按下标取，所以六条都要写出来。 */
+    useCaseDescs: [
+      (name) =>
+        `Crie trilhas ${lowerFirst(name)} para vídeos verticais curtos. Destaque seus Reels e Shorts com música original feita por IA.`,
+      (name) =>
+        `Gere música ${lowerFirst(name)} pronta para uso comercial em campanhas publicitárias, spots e vídeos promocionais com qualidade profissional.`,
+      (name) =>
+        `Produza trilhas sonoras ${lowerFirst(name)} sob medida para filmes, séries e documentários. A IA adapta o som ao clima de cada cena.`,
+      (name) =>
+        `Crie bases ${lowerFirst(name)} e grave demos vocais por cima. Perfeito para cantores e letristas.`,
+      (name) =>
+        `Gere faixas ${lowerFirst(name)} originais para playlists no Spotify, Apple Music e outras plataformas. IA cria variações infinitas.`,
+      (name) =>
+        `Crie trilhas ${lowerFirst(name)} para jogos e aplicativos, incluindo loops e música ambiente. Tudo gerado por IA em poucos cliques.`,
+    ],
+    faqs: [
+      {
+        q: (name) => `O que é um gerador de música ${lowerFirst(name)} com IA?`,
+        a: (name) =>
+          `É uma ferramenta que usa inteligência artificial para criar música ${lowerFirst(name)} a partir de instruções em texto. A IA aprendeu os padrões rítmicos, melódicos e de timbre, permitindo que qualquer pessoa gere faixas profissionais sem conhecimento técnico.`,
+      },
+      {
+        q: (name) => `Como criar música ${lowerFirst(name)} com IA?`,
+        a: (name) =>
+          `É muito simples. Digite algo como "crie uma música ${lowerFirst(name)}" na caixa de texto, ou use um dos prompts prontos como ponto de partida. Em segundos a IA gera a faixa. Você pode ajustar andamento, instrumentos, humor e estrutura até ficar do seu jeito.`,
+      },
+      {
+        q: (name) => `Posso usar as músicas ${lowerFirst(name)} geradas para fins comerciais?`,
+        a: (name) =>
+          `Sim! Todas as faixas ${lowerFirst(name)} criadas no Tunee são liberadas para uso comercial. Você pode usar em vídeos do YouTube, podcasts, anúncios, redes sociais e qualquer outro projeto sem preocupação com direitos autorais.`,
+      },
+      {
+        q: (name) => `Preciso saber música para criar faixas ${lowerFirst(name)}?`,
+        a: (name) =>
+          `Não, você não precisa de nenhum conhecimento musical. A IA cuida de toda a parte técnica — basta descrever em texto o que você quer e a faixa ${lowerFirst(name)} é gerada automaticamente com qualidade profissional.`,
+      },
+      {
+        q: (name) => `O gerador de música ${lowerFirst(name)} com IA é gratuito?`,
+        a: (name) =>
+          `Sim, o Tunee oferece um plano gratuito para você começar a criar música ${lowerFirst(name)} agora mesmo. Se precisar de mais funcionalidades ou downloads, há planos pagos com recursos extras.`,
+      },
+    ],
   },
 
   dnaTitle: (name) => `O DNA do som ${name}`,
