@@ -8,7 +8,7 @@ export const data: GenreData = {
   svgType: "worldPattern",
   seo: {
     title: "AI Hindi Song Generator – Bollywood Music Maker | Tunee AI",
-    description: "Create Bollywood music with Tunee's AI Music Generator. Chat to compose filmi songs, dance tracks and romantic ballads. Free to start.",
+    description: "Turn your idea into a Hindi song with vocals: filmi, romantic, dance or Sufi. Describe the mood and lyrics in chat, then refine it. Free to start.",
   },
   hero: {
     title: "Bollywood\nMusic Generator",
